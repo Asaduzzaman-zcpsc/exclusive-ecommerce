@@ -45,7 +45,7 @@ export default function HeroSection() {
           </Link>
         </div>
         <Image
-          src="/images/hero-iphone.jpg"
+          src="/images/hero-iphone.png"
           alt="iPhone 14 Pro"
           width={500}
           height={265}
