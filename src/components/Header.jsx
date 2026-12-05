@@ -1,7 +1,6 @@
-"use client";
-
+import { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import NavLinks from "@/components/NavLinks";
 
 const links = [
   { label: "Home", href: "/" },
@@ -22,8 +21,6 @@ const iconProps = {
 };
 
 export default function Header() {
-  const pathname = usePathname();
-
   return (
     <header className="border-b border-black/30">
       <div className="container flex max-w-[1170px] items-center justify-between gap-6 px-4 py-4">
@@ -32,30 +29,29 @@ export default function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-12">
-            {links.map(({ label, href }) => {
-              const active = pathname === href;
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    className={`border-b pb-1 text-base transition-colors ${
-                      active ? "border-black" : "border-transparent hover:border-black/50"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <Suspense
+            fallback={
+              <ul className="flex items-center gap-12">
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="border-b border-transparent pb-1 text-base"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            <NavLinks />
+          </Suspense>
         </nav>
 
         <div className="flex items-center gap-4">
           <form
             role="search"
-            onSubmit={(e) => e.preventDefault()}
             className="flex w-full max-w-[243px] items-center rounded bg-[#F5F5F5] px-5 py-[7px]"
           >
             <input
