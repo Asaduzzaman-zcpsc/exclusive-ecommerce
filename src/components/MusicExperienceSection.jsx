@@ -90,7 +90,7 @@ export default function MusicExperienceSection() {
           {/* Right: product image */}
           <div className="relative mx-auto aspect-[600/420] w-full max-w-[600px] md:max-w-none">
             <Image
-              src="/images/jbl-speaker.png"
+              src="/images/jbl-speaker.svg"
               alt="Black JBL Boombox portable speaker"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
